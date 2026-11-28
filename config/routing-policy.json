@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Task routing policy mapping task categories to logical agents. Deterministic routing based on task characteristics.",
+  "description": "Task routing policy with adaptive workflow classification and capability-based eligibility. Separates workflow classification from agent eligibility. Preserves legacy routing rules for backward compatibility. No access expansion allowed.",
   "default_routing": {
     "small_automation_and_preflight": "agent-fast",
     "general_implementation": "agent-build",
@@ -63,5 +63,187 @@
     "check_on_routing": true,
     "consecutive_failures_threshold": 3,
     "cooldown_seconds": 300
+  },
+  "workflow_classification": {
+    "levels": {
+      "L0": {
+        "name": "Direct",
+        "description": "Minimal planning, External Coder, V0/V1, conditional review",
+        "stages": ["V0", "V1"],
+        "conditional_stages": ["V2"],
+        "requires_native": false
+      },
+      "L1": {
+        "name": "Lightweight",
+        "description": "Targeted discovery as needed, lightweight planning, External Coder, V0/V1 and V2 by default",
+        "stages": ["V0", "V1", "V2"],
+        "conditional_stages": [],
+        "requires_native": false
+      },
+      "L2": {
+        "name": "Standard",
+        "description": "Discovery and detailed plan, External Coder, V0/V1 and V2, native architecture or V3 only with recorded reason",
+        "stages": ["V0", "V1", "V2"],
+        "conditional_stages": ["V3_native_architect"],
+        "requires_native": false
+      },
+      "L3": {
+        "name": "Project",
+        "description": "Discovery, master plan, dependency-aware stages, External Coder, V0/V1 and V2, justified native phase gates",
+        "stages": ["V0", "V1", "V2"],
+        "conditional_stages": ["V3_native_architect", "V3_native_reviewer", "V3_native_specialist"],
+        "requires_native": false
+      }
+    },
+    "risk_levels": {
+      "low": {
+        "description": "Low risk - standard review gates apply",
+        "requires_independent_review": false,
+        "can_skip_v3": true
+      },
+      "high": {
+        "description": "High risk - independent review mandatory, cannot skip declared V3 gate",
+        "requires_independent_review": true,
+        "can_skip_v3": false
+      }
+    },
+    "workflow_types": {
+      "plan_only": {
+        "description": "Plan-only workflow - no implementation dispatch",
+        "stages": ["V0", "V1"],
+        "excluded_stages": ["V2", "V3"],
+        "dispatch_coder": false
+      },
+      "review_only": {
+        "description": "Review-only workflow - no implementation dispatch",
+        "stages": ["V0", "V1", "V2"],
+        "excluded_stages": ["V3"],
+        "dispatch_coder": false
+      },
+      "docs_only": {
+        "description": "Documentation-only workflow - no implementation dispatch",
+        "stages": ["V0", "V1"],
+        "excluded_stages": ["V2", "V3"],
+        "dispatch_coder": false
+      },
+      "read_only_discovery": {
+        "description": "Read-only discovery - no implementation dispatch",
+        "stages": ["V0"],
+        "excluded_stages": ["V1", "V2", "V3"],
+        "dispatch_coder": false
+      },
+      "implementation": {
+        "description": "Implementation workflow - full stage progression",
+        "stages": ["V0", "V1", "V2"],
+        "conditional_stages": ["V3"],
+        "dispatch_coder": true
+      }
+    },
+    "classification_rules": [
+      {
+        "condition": "task_category in ['preflight', 'environment_setup', 'small_script', 'log_analysis', 'test_execution', 'lightweight_troubleshooting', 'small_automation']",
+        "level": "L0",
+        "risk": "low",
+        "workflow_type": "implementation"
+      },
+      {
+        "condition": "task_category in ['backend_development', 'frontend_development', 'feature_implementation', 'bug_fix', 'refactoring', 'test_creation', 'cli_tool_development', 'automation_implementation']",
+        "level": "L1",
+        "risk": "low",
+        "workflow_type": "implementation"
+      },
+      {
+        "condition": "task_category in ['complex_implementation', 'architecture_analysis', 'multi_module_debugging', 'complex_business_logic', 'concurrency', 'database_migration', 'complex_state_management']",
+        "level": "L2",
+        "risk": "high",
+        "workflow_type": "implementation"
+      },
+      {
+        "condition": "task_category in ['code_review', 'regression_analysis', 'spec_compliance', 'test_coverage_analysis', 'defect_identification', 'security_review']",
+        "level": "L1",
+        "risk": "high",
+        "workflow_type": "review_only"
+      },
+      {
+        "condition": "task_category in ['screenshot_analysis', 'ui_ux_review', 'visual_regression', 'wireframe_interpretation', 'design_comparison', 'image_based_requirements']",
+        "level": "L1",
+        "risk": "low",
+        "workflow_type": "implementation"
+      },
+      {
+        "condition": "task_category in ['runbook', 'technical_specification', 'business_documentation', 'implementation_artifact', 'handoff_document', 'context_summarization', 'checkpoint_summary']",
+        "level": "L0",
+        "risk": "low",
+        "workflow_type": "docs_only"
+      }
+    ]
+  },
+  "adaptive_eligibility": {
+    "access_hierarchy": {
+      "read-only": 0,
+      "artifacts-only": 1,
+      "source-write": 2,
+      "task_qualified_source_write": 3
+    },
+    "capability_requirements": {
+      "discovery": ["agent-fast", "agent-build", "agent-heavy", "agent-review", "agent-vision", "agent-docs"],
+      "triage": ["agent-fast", "agent-build", "agent-heavy", "agent-review", "agent-vision", "agent-docs"],
+      "analysis": ["agent-fast", "agent-build", "agent-heavy", "agent-review", "agent-vision", "agent-docs"],
+      "scoped_code_implementation": ["agent-build", "agent-heavy"],
+      "test_creation": ["agent-build", "agent-heavy"],
+      "correction": ["agent-build", "agent-heavy"],
+      "bug_fixes": ["agent-build", "agent-heavy"],
+      "refactoring": ["agent-build", "agent-heavy"],
+      "compatibility_escalation": ["agent-heavy"],
+      "capability_escalation": ["agent-heavy"],
+      "complex_implementation": ["agent-heavy"],
+      "architecture_analysis": ["agent-heavy"],
+      "multi_module_debugging": ["agent-heavy"],
+      "database_migrations": ["agent-heavy"],
+      "complex_state_management": ["agent-heavy"],
+      "independent_requirements_analysis": ["agent-review"],
+      "regression_analysis": ["agent-review"],
+      "code_review": ["agent-review"],
+      "specification_compliance": ["agent-review"],
+      "test_coverage_analysis": ["agent-review"],
+      "defect_identification": ["agent-review"],
+      "security_review_support": ["agent-review"],
+      "visual_analysis": ["agent-vision"],
+      "screenshot_analysis": ["agent-vision"],
+      "ui_ux_review": ["agent-vision"],
+      "visual_regression": ["agent-vision"],
+      "wireframe_interpretation": ["agent-vision"],
+      "design_comparison": ["agent-vision"],
+      "runbooks": ["agent-docs"],
+      "technical_specifications": ["agent-docs"],
+      "business_documentation": ["agent-docs"],
+      "implementation_artifacts": ["agent-docs"],
+      "handoff_documents": ["agent-docs"],
+      "context_summarization": ["agent-docs", "agent-fast", "agent-review"],
+      "checkpoint_summaries": ["agent-docs", "agent-fast", "agent-review"]
+    },
+    "qualification_rules": {
+      "unknown_qualification_satisfies": false,
+      "required_qualification_status": ["VERIFIED", "NOT_VERIFIED"],
+      "exclude_status": ["DISQUALIFIED", "EXPIRED"]
+    },
+    "qualification_required_workflows": ["read_only_discovery"],
+    "external_preference": true,
+    "native_escalation_requires_justification": true,
+    "stable_tiebreaker": "cost_tier_then_agent_id",
+    "native_fallback": {
+      "authorized_by_default": false,
+      "max_attempts_per_task": 1,
+      "coder_model": "gpt-6-luna",
+      "authorized_reasoning_efforts": ["low", "medium", "high"],
+      "reasoning_effort": "lowest_sufficient_authorized",
+      "task_scoped_heavy_requires_explicit_authorization": true
+    },
+    "recovery_limits": {
+      "external_attempts_per_task": 3,
+      "correction_cycles": 2,
+      "approach_changing_retries": 1,
+      "runtime_failure_consumes_implementation_attempt": false
+    }
   }
 }

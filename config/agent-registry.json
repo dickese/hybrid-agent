@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Machine-readable registry of specialized logical agents for the Hybrid Agent CLI Bridge. Each entry maps a logical agent ID to its operational profile, capabilities, and verified settings.",
+  "description": "Machine-readable registry of specialized logical agents for the Hybrid Agent CLI Bridge. Each entry maps a logical agent ID to its operational profile, capabilities, and verified settings. Extended for G4-B adaptive capability routing with logical roles, access scopes, qualification status, and cost evidence.",
   "agents": {
     "agent-fast": {
       "id": "agent-fast",
@@ -34,7 +34,12 @@
       "recovery_policy": "agent-fast",
       "escalation_candidates": ["agent-build"],
       "qualification_status": "NOT_VERIFIED",
-      "evidence_references": []
+      "evidence_references": [],
+      "logical_role": "External agent-fast",
+      "access_scope": "read-only",
+      "capabilities": ["discovery", "triage", "analysis"],
+      "cost_tier": 1,
+      "reliability_evidence": []
     },
     "agent-build": {
       "id": "agent-build",
@@ -68,7 +73,12 @@
       "recovery_policy": "agent-build",
       "escalation_candidates": ["agent-heavy"],
       "qualification_status": "NOT_VERIFIED",
-      "evidence_references": []
+      "evidence_references": [],
+      "logical_role": "External agent-build",
+      "access_scope": "source-write",
+      "capabilities": ["scoped_code_implementation", "test_creation", "correction", "bug_fixes", "refactoring"],
+      "cost_tier": 2,
+      "reliability_evidence": []
     },
     "agent-heavy": {
       "id": "agent-heavy",
@@ -102,7 +112,12 @@
       "recovery_policy": "agent-heavy",
       "escalation_candidates": ["Codex Orchestrator"],
       "qualification_status": "NOT_VERIFIED",
-      "evidence_references": []
+      "evidence_references": [],
+      "logical_role": "External agent-heavy",
+      "access_scope": "task_qualified_source_write",
+      "capabilities": ["scoped_code_implementation", "test_creation", "correction", "bug_fixes", "refactoring", "compatibility_escalation", "capability_escalation", "complex_implementation", "architecture_analysis", "multi_module_debugging", "database_migrations", "complex_state_management"],
+      "cost_tier": 3,
+      "reliability_evidence": []
     },
     "agent-review": {
       "id": "agent-review",
@@ -135,7 +150,12 @@
       "recovery_policy": "agent-review",
       "escalation_candidates": ["Native Codex Reviewer"],
       "qualification_status": "NOT_VERIFIED",
-      "evidence_references": []
+      "evidence_references": [],
+      "logical_role": "External agent-review",
+      "access_scope": "read-only",
+      "capabilities": ["independent_requirements_analysis", "regression_analysis", "code_review", "specification_compliance", "test_coverage_analysis", "defect_identification", "security_review_support"],
+      "cost_tier": 2,
+      "reliability_evidence": []
     },
     "agent-vision": {
       "id": "agent-vision",
@@ -168,7 +188,41 @@
       "recovery_policy": "agent-vision",
       "escalation_candidates": ["approved vision-capable alternative", "Codex"],
       "qualification_status": "NOT_VERIFIED",
-      "evidence_references": []
+      "evidence_references": [],
+      "logical_role": "External agent-vision",
+      "access_scope": "read-only",
+      "capabilities": ["visual_analysis", "screenshot_analysis", "ui_ux_review", "visual_regression", "wireframe_interpretation", "design_comparison"],
+      "cost_tier": 2,
+      "reliability_evidence": []
+    },
+    "native-coder": {
+      "id": "native-coder",
+      "description": "Authorized Codex native runtime source writer for bounded implementation fallback.",
+      "suitable_tasks": ["Bounded source implementation and correction"],
+      "unsuitable_tasks": ["Unauthorized implementation", "Review-only work"],
+      "model_route": "9router/native-coder",
+      "execution_profile": "codex-native",
+      "required_capabilities": ["text", "tools", "reasoning"],
+      "permission_policy": "write",
+      "qualification_status": "VERIFIED",
+      "evidence_references": ["adaptive_eligibility.native_fallback"],
+      "logical_role": "Native Coder",
+      "access_scope": "source-write",
+      "capabilities": ["scoped_code_implementation", "test_creation", "correction", "bug_fixes", "refactoring", "complex_implementation", "architecture_analysis", "multi_module_debugging", "database_migrations", "complex_state_management"],
+      "authorized_model": "gpt-6-luna",
+      "native_runtime": "Codex native runtime",
+      "authorized_reasoning_efforts": ["low", "medium", "high"],
+      "thinking_preference": "authorized_lowest_sufficient",
+      "thinking_config_mechanism": "native_reasoning_effort",
+      "target_context_limit": 128000,
+      "target_output_limit": 16384,
+      "effective_context_limit": 128000,
+      "effective_output_limit": 16384,
+      "context_safety_margin": 0.1,
+      "recovery_policy": "native-fallback",
+      "escalation_candidates": [],
+      "cost_tier": 4,
+      "reliability_evidence": []
     },
     "agent-docs": {
       "id": "agent-docs",
@@ -202,7 +256,12 @@
       "recovery_policy": "agent-docs",
       "escalation_candidates": ["agent-build with documentation-only permissions"],
       "qualification_status": "NOT_VERIFIED",
-      "evidence_references": []
+      "evidence_references": [],
+      "logical_role": "External agent-docs",
+      "access_scope": "artifacts-only",
+      "capabilities": ["runbooks", "technical_specifications", "business_documentation", "implementation_artifacts", "handoff_documents", "context_summarization", "checkpoint_summaries"],
+      "cost_tier": 1,
+      "reliability_evidence": []
     }
   }
 }
