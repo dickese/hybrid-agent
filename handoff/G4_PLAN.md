@@ -20,8 +20,8 @@ Before dispatch check required runtime and route, access, essential tools, write
 | Phase / Augani item | Status | Deliverable and exit gate |
 |---|---|---|
 | G4-A / item-001 | Accepted | Preserve the accepted component and ownership reconciliation. This amendment updates its documentation. |
-| G4-B / item-002 | Blocked in durable plan | Pure workflow, eligibility, native effort and recovery decisions in the four authorized paths. Preserve legacy loader behavior. Accept only with the checks below and independent review. |
-| G4-C / item-003 | Pending | After B acceptance and reconciliation, coordinate conditional stages, dependencies, checkpoints and compact task and result handoffs using Augani and Codex lifecycle. Preserve accepted work, support safe continuation, revised direction and remaining-scope fallback. Invalidate evidence tied to changed inputs. Use fake workers where real execution lacks authorization. Verify L0–L3, non-implementation objectives, dependency gating and restart preservation. |
+| G4-B / item-002 | Accepted and reconciled | Pure workflow, eligibility, native effort and recovery decisions in the four authorized paths. Legacy loader, deterministic checks and independent review passed. |
+| G4-C / item-003 | Pending, next eligible | Coordinate conditional stages, dependencies, checkpoints and compact task and result handoffs using Augani and Codex lifecycle. Preserve accepted work, support safe continuation, revised direction and remaining-scope fallback. Invalidate evidence tied to changed inputs. Use fake workers where real execution lacks authorization. Verify L0–L3, non-implementation objectives, dependency gating and restart preservation. |
 | G4-D / item-004 | Pending | Reuse managed access, existing writer coordination, bounded Docker and 9Router readiness and recovery, and executor policy integrity. Verify cross-alias ownership, previous worker cessation and supported timeout and cancellation. Preserve durable External correction and retry counts and separate Native authorization. Verify required credential, host and Git protections and stronger isolation on routes that need it. |
 | G4-E / item-005 | Pending | Demonstrate representative L0–L3 and objective-only flows, External success, correction, one retry, retry failure or correction exhaustion followed by fallback, runtime recovery, budget exhaustion, native limits, progress preservation, workspace coordination and risk-based review. Run compatibility regression and exercise new live capabilities only within authorization. |
 
@@ -61,7 +61,13 @@ Recovery 002 consumed its sole coding invocation. Codex requested interruption a
 | V01–V04, V06 | Inspect actual scope, syntax, replay and deterministic results. Require an independent review after deterministic checks for G4-B. Only Codex accepts after all mandatory checks pass. |
 | R06, W01–W05 | C–E evidence covers remaining-scope handoff, ownership and previous writer cessation, managed boundaries and any required isolation, user baseline and Git safety, and cancellation or crash recovery. |
 
-Confirm the writer has stopped and the canonical baseline is intact before controlled integration. Repeat targeted verification after integration. Keep G4-C pending until G4-B is accepted and the durable plan advances through a supported operation. If acceptance succeeds and that operation is unsupported, report G4_B_TECHNICALLY_ACCEPTED_PENDING_PLAN_RECONCILIATION and request only the state-maintenance decision needed.
+### G4-B closeout
+
+Direct Correction 006 at revision `bdb618d484359873986737dfaf39a9f29e2b64ac` passed the 128-case decision matrix, 59 adaptive tests, 24 compatibility tests, seven original probes, D01–D05, legacy loading, exact four-file replay and independent review. The canonical files match the accepted candidate and passed post-integration verification. [Acceptance and integration evidence](../.runtime/poc-g4/native-recovery/direct-006.json)
+
+The owner-authorized maintenance operation backed up the durable plan and marked `item-002` done using pinned Augani `read_plan()` and `save_plan()` under the existing repository lock. Plan status, checkpoint and the dashboard read model verified two done items and three pending. The checkpoint names `item-003` next, and the overall plan remains incomplete. Job IDs, the three rejected verdicts, the executor allowlist and the 3/3 attempts remain unchanged. [Reconciliation evidence](../.runtime/poc-g4/native-recovery/plan-reconciliation-006/reconciliation.json)
+
+G4-C and G4-D must support genuine Native Subagent and direct Orchestrator completion evidence in the existing durable plan lifecycle. Preserve External job history and attempt accounting when recording those completions. G4-C remains pending and has not started.
 
 ## G4-D runtime and accounting details
 

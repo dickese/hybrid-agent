@@ -1,6 +1,6 @@
 # G4 Architecture Reconciliation Handoff
 
-The owner’s Simplified Hybrid Agent Runtime and Fault-Tolerant Orchestration amendment governs G4. [The G4 plan](handoff/G4_PLAN.md) remains the phase and acceptance contract. G0–G3 and G4-A retain their acceptance. G4-B remains blocked in the durable plan. G4-C through G4-E are pending.
+The owner’s Simplified Hybrid Agent Runtime and Fault-Tolerant Orchestration amendment governs G4. [The G4 plan](handoff/G4_PLAN.md) remains the phase and acceptance contract. G0–G3 and G4-A retain their acceptance. G4-B is accepted and marked done in the durable plan. G4-C is the next eligible phase. G4-C through G4-E remain pending.
 
 ## Architecture dispositions
 
@@ -42,4 +42,8 @@ Candidate 003 passed complete-file delivery, scope, exact replay, the legacy loa
 
 Recovery 001 failed before implementation. Its rejection records the original environment error, actual invocation, elapsed time and usage. Preserve the legacy Windows sandbox failure, passing standalone MXC and SYSTEMROOT probes, passing verification tree, failed shared-profile and shared-overrides parity diagnostics, and unverified live parity. Those records remain conditional G4-D evidence.
 
-Recovery 002 uses the existing allocation of one coding invocation for the remaining work. The owner approved a monitored 900-second deadline and native interruption under the [G4-B Recovery 002 contract](handoff/G4_PLAN.md#g4-b-recovery-002-contract). Keep prior verdicts, the baseline, and durable plan state intact until deterministic and independent acceptance. Use only a supported plan transition and advance G4-C after G4-B acceptance and reconciliation.
+Recovery 002 used its single coding allocation under the owner-approved monitored 900-second deadline. Preserve that rejection and the subsequent correction records. Direct Correction 006 passed deterministic verification and independent review, was integrated, and is preserved at source revision `bdb618d484359873986737dfaf39a9f29e2b64ac`. The owner-authorized reconciliation marked `g4/item-002` done using the pinned Augani plan reader and saver under the existing repository lock. The three rejected External jobs and the 3/3 attempt history remain intact. [Acceptance evidence](.runtime/poc-g4/native-recovery/direct-006.json) · [Reconciliation record](.runtime/poc-g4/native-recovery/plan-reconciliation-006/reconciliation.json)
+
+## G4-C handoff
+
+Begin at `g4/item-003` when phase execution is authorized. Reuse the accepted G4-B routing and recovery decisions to coordinate conditional stages, dependencies and remaining-scope handoffs through the existing Augani plan and Codex lifecycle. Carry into G4-C and G4-D the requirement to record genuine Native Subagent and direct Orchestrator completions in the durable plan lifecycle without relying on an External job record. This reconciliation used one-time maintenance because the pinned runtime’s normal acceptance command requires a job review.
