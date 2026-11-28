@@ -2,7 +2,9 @@
 
 ## Overview
 
-This guide describes the deterministic task routing system for the Hybrid Agent CLI Bridge. Six specialized logical agents are available, each with distinct capabilities, permissions, and intended use cases.
+The registry, defaults and validation below describe the existing External bridge behavior. G4 keeps compatibility with those callers and adds the [adaptive routing and task contracts](../handoff/G4_PLAN.md). Codex selects stages for the objective and risk, prefers suitable External routes and records the selection reason. Native roles use Codex subagents where supported.
+
+For ordinary trusted development, a Coder works within managed workspace access and the authorized task scope. Expected paths guide the work unless the task declares a binding allowlist. Use targeted qualification and stronger isolation when material to the specific capability, risk or explicit constraint. Post-execution path checks provide evidence of changed files. Preventive protections depend on runtime enforcement.
 
 ## Agent Registry
 

@@ -2,7 +2,15 @@
 
 ## Overview
 
-All six specialized agents share a common recovery engine implementation with configurable per-agent policies. This guide describes the recovery procedures, budgets, and operational commands.
+All six specialized External routes share the bridge recovery implementation. The commands and route-health budgets below document that existing runtime. For G4 implementation decisions, use the [architecture handoff](../G4_RECONCILIATION_HANDOFF.md) and [phase plan](../handoff/G4_PLAN.md).
+
+## G4 implementation recovery contract
+
+Codex decides recovery from deterministic verification and the viability of the current approach. Use CORRECTION_REQUIRED for localized defects in a viable approach, normally allowing up to two configured cycles within the total task budget. Prefer safe session continuation and send only the failed criteria, remaining defects and behavior to preserve. Use RETRY_REQUIRED for a fundamentally wrong approach when the single approach-changing retry remains available. Supply the revised direction and reusable work. A viable retry may receive bounded localized correction.
+
+Use FALLBACK_REQUIRED when the revised approach also fails, correction is exhausted or unproductive, or suitable External capability or budget is unavailable. Dispatch only the remaining work through an authorized Native Coder using gpt-6-luna and approved effort. Use BUDGET_EXHAUSTED when the required action lacks authorization and ACCEPT after mandatory verification and review pass.
+
+Use RUNTIME_BLOCKED for runtime or delivery failures. Attempt bounded recovery through existing mechanisms. Pre-dispatch infrastructure failures preserve implementation counters. Record actual invocations and observed usage after dispatch, including failures. Existing bridge recovery limits grant no additional implementation attempts. Agent, route and session changes preserve recovery counters.
 
 ## Recovery Budgets
 
